@@ -89,9 +89,14 @@ just near the tested module, while functional tests are stored in the `features`
 
 ## Release & deploy
 
-> Before merging Pull Request to the main branch, make sure to bump the project version in the `package.json` file,
-> line `3`. Then it's a good practice to run `npm install` inside a docker container to update the `package-lock.json`
-> file.
+> Title every pull request as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/), such as
+> `feat: Add the results export`, `fix(auth): Reject expired tokens` or `feat!: Drop the v1 endpoints`, and do not edit
+> `version` in `package.json`. The `version` check sets it on the pull request, one step above `main`: `feat` raises the
+> minor version, a `!` before the colon the major version, and every other type (`build`, `chore`, `ci`, `docs`, `fix`,
+> `perf`, `refactor`, `revert`, `style`, `test`) the patch version. Any other title fails the check. The check commits
+> to the pull request branch, and after every merge to `main` it merges `main` into the other open pull requests, so
+> pull before you push. Pull requests are squash-merged under their title, one feature per commit.
 >
-> Not bumping the version will result in the release failure. There is a step in CI that will protect the main branch
-> from being merged without bumping the version.
+> Outside the `gi-org-pl` organization, for example in a repository created from this template in a personal account,
+> the `version` check is skipped. Bump `version` in `package.json` by hand there, and run `npm install` inside the
+> docker container to update `package-lock.json`: CI fails when the version was already released.
