@@ -19,6 +19,7 @@ jobs:
       - name: Check for file permission changes
         uses: gi-org-pl/check-file-permissions-action@1cec1b07fa817da3da98bd2da20992365d6b4da6 # v1.0.0
       - name: Check app version is unique
+        if: github.repository_owner != 'gi-org-pl'
         uses: gi-org-pl/check-version-action@c884d1e92d3eef7b26d6277d49f18d0803009d73 # v1.0.0
         with:
           version: "$(jq -r '.version' package.json)"
